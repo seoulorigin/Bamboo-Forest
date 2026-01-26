@@ -1,0 +1,32 @@
+### 1. 게시글 작성 (Create)
+POST http://localhost:8080/posts
+Content-Type: application/json
+
+{
+  "author": "코딩하는대학생",
+  "password": "1234",
+  "title": "백엔드 개발 너무 재밌다",
+  "content": "생각보다 할 만한데요? CRUD 정복 가자!"
+}
+
+### 2. 게시글 전체 조회 (Read All)
+GET http://localhost:8080/posts
+
+### 3. 게시글 상세 조회 (Read One)
+# 위에서 작성한 글의 ID가 1번이라고 가정합니다.
+GET http://localhost:8080/posts/1
+
+### 4. 게시글 수정 (Update)
+# 비밀번호가 "1234"여야 성공합니다. 틀리면 에러 납니다.
+PUT http://localhost:8080/posts/1
+Content-Type: application/json
+
+{
+  "password": "1234",
+  "newTitle": "제목 수정했습니다",
+  "newContent": "내용도 수정 완료! 비밀번호가 맞아서 다행이네요."
+}
+
+### 5. 게시글 삭제 (Delete)
+# 쿼리 파라미터(?password=...) 방식으로 비밀번호를 보냅니다.
+DELETE http://localhost:8080/posts/1?password=1234
